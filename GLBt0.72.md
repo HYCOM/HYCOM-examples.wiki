@@ -33,7 +33,7 @@ All the atmospheric files (except the seawifs (kpar) and rivers files), the rela
 The HYCOM sources can be cloned directly from GitHub in GLBt0.72/src_2.3.00-17tsig2_relo_mpi:   
 ``git clone --recursive https://github.com/HYCOM/HYCOM-src.git ~/HYCOM-examples/GLBt0.72/src_2.3.00-17tsig2_relo_mpi``
 
-See the HYCOM-src wiki page for compilation details.
+See the [HYCOM-src](https://github.com/HYCOM/HYCOM-src/wiki) wiki page for compilation details.
 
 To run your first experiment, we advise the user to leave GLBt0.72/expt_01.0 untouched and configure new_expt.csh in a new expt directory (i.e. expt_02.0) to run locally as a twin of this one.
 
