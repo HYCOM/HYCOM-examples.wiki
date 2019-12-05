@@ -5,7 +5,7 @@ The GLBt0.72 grid is a global tripolar Arakawa C-grid of 0.72º horizontal resol
 <img src="https://www.coaps.fsu.edu/~abozec/HYCOM_files/bathy_grid_glbt.png" width="800" />  
 
 
-In the GLBt0.72 directory, 9 subdirectories are provided: 
+In the GLBt0.72 directory, 10 subdirectories are provided: 
 
 **GLBt0.72/archive** contains scripts to manipulate/convert outputs of HYCOM.
 
