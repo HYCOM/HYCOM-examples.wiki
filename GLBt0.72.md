@@ -12,7 +12,8 @@ In the GLBt0.72 directory, 9 subdirectories are provided:
 **GLBt0.72/datasets** contains a script to download the domain-dependent atmospheric forcing, initial conditions, topography and grid. (N.B.: you can create most of them from the non domain-dependent files, i.e. ~/HYCOM-examples/datasets, and the scripts provided in the GLBt0.72 directory).
 
 **GLBt0.72/expt_01.0** is an example of running directory.   
-**GLBt0.72/expt_01.1** is an example of running directory using on-the-fly calculation of the atmospheric forcing.
+**GLBt0.72/expt_01.1** is twin of expt_01.0 using on-the-fly calculation of the atmospheric forcing and src_2.3.00.    
+**GLBt0.72/expt_01.2** is a twin of expt_01.1 for src_2.3.01. _Note that old wndflg=5 (expt_01.1) was absolute winds, which is now wndflg=-5 (expt_01.2)._
 
 **GLBt0.72/force** contains example scripts to create domain-dependent CORE2 atmospheric files (N.B.: requires forcing products downloaded from ~/HYCOM-examples/datasets/get_datasets.csh).  
 
@@ -30,15 +31,15 @@ All the input files for the GLBt0.72 configuration can be downloaded from the [H
 
 All the atmospheric files (except the seawifs (kpar) and rivers files), the relax files and the grid file can be re-created with the scripts located in GLBt0.72/force, GLBt0.72/relax and GLBt0.72/topo respectively (See below for details). 
 
-The HYCOM sources can be cloned directly from GitHub in GLBt0.72/src_2.3.00-17tsig2_relo_mpi:   
-``git clone --recursive https://github.com/HYCOM/HYCOM-src.git ~/HYCOM-examples/GLBt0.72/src_2.3.00-17tsig2_relo_mpi``
+The HYCOM sources can be cloned directly from GitHub in GLBt0.72/src_2.3.01-17tsig2_relo_mpi:   
+``git clone --recursive https://github.com/HYCOM/HYCOM-src.git ~/HYCOM-examples/GLBt0.72/src_2.3.01-17tsig2_relo_mpi``
 
 See the [HYCOM-src](https://github.com/HYCOM/HYCOM-src/wiki) wiki page for compilation details.
 
-To run your first experiment, we advise the user to leave GLBt0.72/expt_01.0 untouched and configure new_expt.csh in a new expt directory (i.e. expt_02.0) to run locally as a twin of this one.
+To run your first experiment, we advise the user to leave GLBt0.72/expt_01.2 untouched and configure new_expt.csh in a new expt directory (i.e. expt_02.0) to run locally as a twin of this one.
 
 >~/HYCOM-examples/GLBt0.72\> mkdir expt_02.0   
->~/HYCOM-examples/GLBt0.72\> cp expt_01.0/new_expt.csh expt_02.0   
+>~/HYCOM-examples/GLBt0.72\> cp expt_01.2/new_expt.csh expt_02.0   
 >~/HYCOM-examples/GLBt0.72\> cd expt_02.0   
 
 Here are a few tips about the new_expt.csh script:   
