@@ -2,7 +2,7 @@
 
 The GLBt0.72 grid is a global tripolar Arakawa C-grid of 0.72º horizontal resolution with refinement at the equator (500 cells on the zonal direction and 382 in the meridional direction). The bottom topography is derived from the 2-minute NAVO/Naval Research Laboratory DBDB2 global dataset. 
 
-<img src="https://www.coaps.fsu.edu/~abozec/HYCOM_files/bathy_grid_glbt.png" width="800" />  
+<img src="https://github.com/HYCOM/HYCOM-docs/blob/master/Images/Wiki/bathy_grid_glbt.png" width="800" />    
 
 
 In the GLBt0.72 directory, 10 subdirectories are provided: 
