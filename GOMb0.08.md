@@ -4,7 +4,7 @@
 The GOMb0.08 configuration is regional domain with a Mercator grid of 1/12º horizontal resolution of 263 by 193 points. The grid is a subregion of the Global 1/12º HYCOM grid GLBb0.08. The bottom topography is derived from GSHHS Shoreline, GEBCO 30-sec and NGDC 6-sec Coastal Relief. 
 
 _Where to find the input data for GOMb0.08?_   
-All the files needed for this configuration can be downloaded from the HYCOM server, see the _GOMb0.08/datasets/get_datasets.csh_. Note that if you want to re-create the files for practice, you will also need the GLBb0.08 datasets, i.e. see _GLBb0.08/datasets/get_datasets.csh_.
+All the files needed for this configuration can be downloaded from the HYCOM server, see the _~/HYCOM_examples/GOMb0.08/datasets/get_datasets.csh_. Note that if you want to re-create the files for practice, you will also need the GLBb0.08 datasets, i.e. see _~/HYCOM_examples/GLBb0.08/datasets/get_datasets.csh_.
 
 _What is in GOMb0.08?_   
 In the GOMb0.08 directory, 11 subdirectories are provided:   
