@@ -73,10 +73,10 @@ Go to GLBt0.72/topo, edit the DS path in regional.grid.csh and run the script.
 * Create the forcing file (the CORE2_NYF product is required for the scripts to work, see the [HYCOM-examples](https://github.com/HYCOM/HYCOM-examples/wiki) wiki page for details):   
 Go to GLBt0.72/force, edit the non domain-dependent datasets directory DSR and the domain-dependent datasets directory DS for each script and run them.
 
-* Create the relax file (the PHC3_HYCOM or WOA13_HYCOM product is required for the scripts to work, see the [HYCOM-examples](https://github.com/HYCOM/HYCOM-examples/wiki) wiki page for details):   
+* Create the relax file (the PHC3_HYCOM, WOA13_HYCOM or WOA18_HYCOM product is required for the scripts to work, see the [HYCOM-examples](https://github.com/HYCOM/HYCOM-examples/wiki) wiki page for details):   
 Go to GLBt0.72/relax, edit the EXPR.src to set the path names, experiments number of the files to be created and the number of layers to use.   
 To create the horizontally variable sigma-target file (iso_sigma.[ab]): if needed, edit the vertical distribution of sigma target, and run the script.   
-To create the initial conditions: edit z_woa13.csh (to use WOA13_HYCOM) or z_levitus.csh (to use PHC3_HYCOM) and run it to create a horizontally interpolated files on their native vertical coordinates. Edit the blkdat.input  if a new vertical distribution is wanted, edit the relax.csh and run the script.    
+To create the initial conditions: edit z_woa13.csh (to use WOA13_HYCOM), z_woa18.csh (to use WOA18_HYCOM) or z_levitus.csh (to use PHC3_HYCOM) and run it to create a horizontally interpolated files on their native vertical coordinates. Edit the blkdat.input  if a new vertical distribution is wanted, edit the relax.csh and run the script.    
 To create sefold.csh, tbaric.csh and thkdf4.csh: if needed, edit the different scripts and run them.
 
 
