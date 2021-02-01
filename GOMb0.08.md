@@ -1,29 +1,32 @@
 ## GOMb0.08 or how to set-up a regional configuration nested in a global domain
 
 
-The GOMb0.08 configuration is regional domain with a Mercator grid of 1/12º horizontal resolution of 263 by 193 points. The grid is a subregion of the Global 1/12º HYCOM grid GLBb0.08. The bottom topography is derived from GSHHS Shoreline, GEBCO 30-sec and NGDC 6-sec Coastal Relief. 
+The GOMb0.08 configuration is a regional domain with a Mercator grid of 1/12º horizontal resolution of 263 by 193 points. The grid is a subregion of the Global 1/12º HYCOM grid GLBb0.08. The bottom topography is derived from GSHHS Shoreline, GEBCO 30-sec and NGDC 6-sec Coastal Relief. 
 
 _Where to find the input data for GOMb0.08?_   
 All the files needed for this configuration can be downloaded from the HYCOM server, see the _~/HYCOM_examples/GOMb0.08/datasets/get_datasets.csh_. Note that if you want to re-create the files for practice, you will also need the GLBb0.08 datasets, i.e. see _~/HYCOM_examples/GLBb0.08/datasets/get_datasets.csh_.
+To run a simulation with tides, the GLBp0.08 datasets are needed, see _~/HYCOM_examples/GLBp0.08/datasets/get_datasets.csh_.
 
 _What is in GOMb0.08?_   
-In the GOMb0.08 directory, 11 subdirectories are provided:   
+In the GOMb0.08 directory, 12 subdirectories are provided:   
 
 **GOMb0.08/archive** contains scripts to manipulate/convert outputs of HYCOM.  
 
-**GOMb0.08/datasets** contains a script to download the domain-dependent atmospheric forcing, initial conditions, topography and grid. (N.B.: you can create most of them from the non domain-dependent files, i.e. _~/HYCOM-examples/datasets_, and the scripts provided in the GOMb0.08 directory).  
+**GOMb0.08/datasets** contains a script to download the domain-dependent atmospheric forcing, initial conditions, topography and grid. (N.B.: you can create most of them from the non domain-dependent files, i.e. _~/HYCOM-examples/datasets_, and the scripts provided in the GOMb0.08 directory). To run with tides, uncomment related datasets marked "for tidal simulation". 
 
-**GOMb0.08/expt_01.0** is an example of running directory with no atmospheric forcing to create a restart template file.  
+**GOMb0.08/expt_01.0** is an example of running directory with no atmospheric forcing (to create a restart template file).  
 
 **GOMb0.08/expt_01.1** is an example of running directory starting from a restart, using _CFSR_ atmospheric forcing and nested into the Global HYCOM reanalysis (53X). This experiment is used to create a Montgomery potential offset.  
 
 **GOMb0.08/expt_01.2** is a twin of _expt_01.1_, using the Montgomery potential offset created from _expt_01.1_ in order to convert archive variables _montg1_ into steric SSH and _pbavg/rho\_0 = srfhgt-montg1_ into non-steric SSH. See **section 5** for more details.  
 
+**GOMb0.08/expt_01.3** is a twin of _expt_01.2_ with tides. See **section 8** for more details.
+
 **GOMb0.08/force** contains example scripts to create domain-dependent wind-stress offset, rivers and chlorophyll files. (N.B.: requires forcing products downloaded from _~/HYCOM-examples/datasets/get_datasets.csh_).  
 
-**GOMb0.08/ports** contains scripts to check the ports position for nesting.  
-
 **GOMb0.08/meanstd** contains scripts to calculate the mean, standard deviation and square of HYCOM archives.  
+
+**GOMb0.08/ports** contains scripts to check the ports position for nesting and create tidal ports files.   
 
 **GOMb0.08/postproc** contains scripts called at the end of simulation to create mean files, converts to Netcdf and other examples.  
 
@@ -65,7 +68,7 @@ Most of them can be recreated with the scripts available in this example.
 
 To create the initial conditions of your run, as well as the relaxation mask for the nest, go to _GOMB0.08/relax/_ and edit _EXPT.src_ to your need. Here, we defined the dataset path as _DS_ and the HYCOM-tools path as _TOOLS_.   
 
-The initial condition files (_relax_tem.[ab]_, _relax_sal.[ab]_, and _relax_int.[ab]_) are 12-month file of the state of the ocean based on a climatology of your choice and interpolated horizontally and vertically on the grid of your domain.  The process is divided in two phases: First interpolate (WOA13_HYCOM or PHC3_HYCOM see _~/HYCOM-examples/datasets/get_datasets.csh_ to download) climatology to the HYCOM horizontal grid but keeping the original z-grid in the vertical (see _GOMb0.08/relax/z_woa13.csh_ and _GOMb0.08/relax/z_levitus.csh_).  The interpolated climatology is defined at all grid points (including land and below the ocean floor),  and the output potential density can be sigma0 or sigma2, but note that we now typically leave the profile unstable (ICTYPE=4) and use the resulting salinity and potential temperature fields in the next step. 
+The initial condition files (_relax_tem.[ab]_, _relax_sal.[ab]_, and _relax_int.[ab]_) are 12-month file of the state of the ocean based on a climatology of your choice and interpolated horizontally and vertically on the grid of your domain.  The process is divided in two phases: First interpolate (WOA13_HYCOM, WOA18_HYCOM or PHC3_HYCOM see _~/HYCOM-examples/datasets/get_datasets.csh_ to download) climatology to the HYCOM horizontal grid but keeping the original z-grid in the vertical (see _GOMb0.08/relax/z_woa13.csh_, _GOMb0.08/relax/z_woa18.csh_ and _GOMb0.08/relax/z_levitus.csh_).  The interpolated climatology is defined at all grid points (including land and below the ocean floor),  and the output potential density can be sigma0 or sigma2, but note that we now typically leave the profile unstable (ICTYPE=4) and use the resulting salinity and potential temperature fields in the next step. 
 
 Then convert to the hybrid climatology required for a particular HYCOM simulation (see _GOMb0.08/relax/relax.csh_).  The region and simulation specific environment variables are in _GOMb0.08/relax/EXPT.src_.  The required input file, _GOMb0.08/relax/blkdat.input_, can be created from _GOMb0.08/expt_01.0/blkdat.input_. The output data sets are climatological interface depth (_relax_int.[ab]_), potential temperature (_relax_tem.[ab]_) and salinity (_relax_sal.[ab]_) fields for the specified set of isopycnal layers and the specified set of minimum near-surface layer thicknesses.
 
@@ -74,8 +77,8 @@ To create spatially varying velocity diffusion (_veldf2.[ab]_), edit and run the
 A 2-D relaxation mask is also required for any HYCOM simulation that uses lateral boundary nudging or nesting.  It is typically zero everywhere except the boundary regions where relaxation is to be applied.  In the boundary regions it is the relaxation scale factor (1/seconds).  The program _TOOLS/relax/src/rmu_linear.f_ can be used to specify the boundary relaxation zones, see _GOMb0.08/relax/nest_rmu_linear.csh_.  Input is up to 99 individual patches and the associated e-folding time in days (which is converted internally to 1/e-folding-time-in-seconds for assignment to _rmu_). Similarly to the previous scripts, edit _nest_rmu_linear.csh_ and run it to produce _DS/relax/010/nest_rmu.[ab]_.   It is easy to get the patches wrong, so _nest_rmu_invday.[ab]_ is also produced with the e-folding time in days.  This can be plotted to confirm the relaxation zones.
 
 For this particular example, we also provided the script to create spatially varying bottom drag (_cb.[ab]_) and the surface salinity limiter (_relax.sssrmx.[ab]_). See _GOMb0.08/relax/DRAG_ and _GOMb0.08/relax/SSSRMX_, edit the respective scripts and run them to get _cb_07_10mm.[ab]_ and _sssrmx_m0p5psu.[ab]_ in _DS/relax/DRAG_ and _DS/relax/SSSRMX_, respectively. These files are also available on the HYCOM server at:       
-ftp://ftp.hycom.org/pub/GitHub/HYCOM-examples/${R}/datasets/relax_DRAG.tar.gz       
-ftp://ftp.hycom.org/pub/GitHub/HYCOM-examples/${R}/datasets/relax_SSSRMX.tar.gz    
+ftp://ftp.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/relax_DRAG.tar.gz       
+ftp://ftp.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/relax_SSSRMX.tar.gz    
 
 ## 3. Creation of the forcing files
 
@@ -237,8 +240,65 @@ For other domains:
 3) For larger regions the ppm images from _ppmX_ can be scaled down.    
 
 
+## 8. Preparing files to run with tides
 
+### A) Creating tidal forcing at the boundaries (required TPXO9 data)
 
+Tidal forcing at the boundaries are derived from the OSU TIDAL PREDICTION Software (OTPS 2020) and its atlas, TPXO9_atlas_v3. The software and Atlas can be downloaded after registration via email at _https://www.tpxo.net/tpxo-products-and-registration_. For the GOMb0.08, the  Atlantic 1/12º atlas was used to create the lateral tidal forcing. Examples of scripts to create ports_[auvz].input are given in GOMb0.08/ports/013:
 
+     ports/013/EXPT.src              - define region, bathymetry and expt  
+     ports/013/ports_latlon.csh      - generate ports_latlon.input from ports.input  
+     ports/013/ports_zuv_AO.csh      - generate ports_?.input from ports_latlon.input  
 
     
+First, create a new experiment (here _expt_01.3_) based on either _expt_01.1_ or _expt_01.2_. Then go to _ports/013_ and edit _EXPT.src_ to point to the right experiment (_013_) and bathymetry (_07_). Then (edit and) run successively _ports_latlon.csh_ and _ports_zuv_AO.csh_. Finally, manually create softlinks to ports_?.input from the expt_ directory. The ports_[azuv].input files are the Real and Imaginary parts for tidal response at open boundary points (from ports_latlon.input).      
+
+Note that if ports_latlon.log indicates that two adjacent points are the same, reorder the ports in ports.input to remove the problem. 
+If ports_zuv.log indicates that some points return "Site is out of model grid OR land", these points are not marked as ocean in tpxo9_atlas.  The easiest fix (for a few points next to land) is to remove them from ports.input, i.e. close the boundary there.  If only on u or v, this might be a point that isn't used - so keep it and see what happens.  Otherwise you may have to move the ports further into the ocean by filling one or more rows or columns with land.  The script _ports_map.csh_ will produce a map of where the ports are.
+
+### B) Creating tidal bottom drag and Self Attraction and Loading (S.A.L.) files
+
+
+The tidal bottom drag and SAL files are given on a 1/12º global grid to be easily interpolated to any regions. Get the different files by editing and running _GLBp0.08/datasets/get_datasets.csh_.
+Then to interpolate any files to our GOMb0.08 configuration, a weight file needs to be created. To do so, go to _GLBp0.08/subregion_ and run _gmapi_GOMb0.08.csh_. The resulting files (_regional.gmapi_GLBp0.08.[ab]_) are created in _GOMb0.08/topo_. 
+
+To produce the tidal bottom drag file (_tidal.rh.[ab]_), first interpolate _GLBp0.08/relax/DRAG/JSL.[ab]_ files to the _GOMb0.08/relax/DRAG/JSL.[ab]_ files with _GLBp0.08/subregion/jsl_GOMb0.08.csh_ script. Then in _GOMb0.08/relax/DRAG/_, run successively:  
+
+      JSL_lim24.csh            - minimum e-folding time of 1 day, zero above 10 days  
+      JSL_lim24_inv.csh        - convert from 1/s to e-folding time in hours (24-240)  
+      tidal.JSLH.07.lim24.csh  - rh, in m/s, for HYCOM  
+
+To produce the SAL tidal file (_tidal.salReIm.[ab]_), again, interpolate first with _GLBp0.08/subregion/tpxo9a_sal_hReIm_GOMb0.08.csh_ and then _GOMb0.08/relax/SAL/tpxo9a_sal_ReIm_07.csh_.
+
+These files are also available on the HYCOM server at:       
+ftp://ftp.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/relax_DRAG_tides.tar.gz       
+ftp://ftp.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/relax_SAL_tides.tar.gz    
+
+### C) Turning on the tides in blkdat.input
+
+To turn on the tides in blkdat.input:  
+
+       3       'tidflg' = TIDES: tidal forcing flag    (0=none,1=open-bdy,2=bdy&body)  
+       2       'tidein' = TIDES: tide field input flag (0=no;1=yes;2=sal)  
+    00011111   'tidcon' = TIDES: 1 digit per (Q1K2P1N2O1K1S2M2), 0=off,1=on  
+      0.0      'tidsal' = TIDES: scalar self attraction and loading factor  
+       1       'tiddrg' = TIDES: tidal drag flag (0=no;1=scalar;2=tensor)  
+     500.0     'thkdrg' = TIDES: thickness of tidal drag bottom boundary layer (m)  
+      0.25     'drgscl' = TIDES: scale factor for tidal drag (0.0 when tiddrg=0)  
+       0       'tidgen' = TIDES: generic time (0=F,1=T)  
+      1.0      'tidrmp' = TIDES:            ramp time  (days)  
+    33971.0    'tid_t0' = TIDES: origin for ramp time  (model day)  
+
+Here, we have turn on 5 tidal constituents: M2, S2, K1, O1 and N2. We also set a 1 day ramping time for the tides starting on HYCOM day 33971.0 or Jan, 3rd 1994 at 00Z (calendar yrflag=3). 
+N.B.: use _~/HYCOM-tools/bin/hycom_ymdh_wind_ to convert date to HYCOM date: 
+  
+        > echo `echo 1994 01 03 00 3 | ~/HYCOM-tools/bin/hycom_ymdh_wind `   
+        > 33971.000 3  
+
+
+
+
+
+
+
+
