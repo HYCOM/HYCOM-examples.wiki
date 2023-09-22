@@ -40,7 +40,7 @@ In the GOMb0.08 directory, 12 subdirectories are provided:
 ## 1. Creation of the grid and topography files. 
 
 Topo and grid files are available for this configuration on the HYCOM server at:  
-ftp://ftp.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/topo.tar.gz    
+https://data.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/topo.tar.gz    
 Most of them can be recreated with the scripts available in this example.  
 
 To create the GOMb0.08 grid, use the regional.grid.csh script in _GOMb0.08/topo_. Edit the dataset path (_DS_) and the HYCOM-tools path (_TOOLS_) then run the script.   
@@ -63,7 +63,7 @@ e)	Setup the open boundaries in ports.input (**section 5C**), and check their po
 ## 2. Creation of the initial condition files and invariants
 
 Relax and invariants files are available for this configuration on the HYCOM server at:    
-ftp://ftp.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/relax_010.tar.gz  
+https://data.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/relax_010.tar.gz  
 Most of them can be recreated with the scripts available in this example.
 
 To create the initial conditions of your run, as well as the relaxation mask for the nest, go to _GOMB0.08/relax/_ and edit _EXPT.src_ to your need. Here, we defined the dataset path as _DS_ and the HYCOM-tools path as _TOOLS_.   
@@ -77,15 +77,15 @@ To create spatially varying velocity diffusion (_veldf2.[ab]_), edit and run the
 A 2-D relaxation mask is also required for any HYCOM simulation that uses lateral boundary nudging or nesting.  It is typically zero everywhere except the boundary regions where relaxation is to be applied.  In the boundary regions it is the relaxation scale factor (1/seconds).  The program _TOOLS/relax/src/rmu_linear.f_ can be used to specify the boundary relaxation zones, see _GOMb0.08/relax/nest_rmu_linear.csh_.  Input is up to 99 individual patches and the associated e-folding time in days (which is converted internally to 1/e-folding-time-in-seconds for assignment to _rmu_). Similarly to the previous scripts, edit _nest_rmu_linear.csh_ and run it to produce _DS/relax/010/nest_rmu.[ab]_.   It is easy to get the patches wrong, so _nest_rmu_invday.[ab]_ is also produced with the e-folding time in days.  This can be plotted to confirm the relaxation zones.
 
 For this particular example, we also provided the script to create spatially varying bottom drag (_cb.[ab]_) and the surface salinity limiter (_relax.sssrmx.[ab]_). See _GOMb0.08/relax/DRAG_ and _GOMb0.08/relax/SSSRMX_, edit the respective scripts and run them to get _cb_07_10mm.[ab]_ and _sssrmx_m0p5psu.[ab]_ in _DS/relax/DRAG_ and _DS/relax/SSSRMX_, respectively. These files are also available on the HYCOM server at:       
-ftp://ftp.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/relax_DRAG.tar.gz       
-ftp://ftp.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/relax_SSSRMX.tar.gz    
+https://data.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/relax_DRAG.tar.gz       
+https://data.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/relax_SSSRMX.tar.gz    
 
 ## 3. Creation of the forcing files
 
 Invariants forcing files are available for this configuration on the HYCOM server at:     
-ftp://ftp.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/force_offset.tar.gz       
-ftp://ftp.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/force_rivers.tar.gz       
-ftp://ftp.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/force_seawifs.tar.gz       
+https://data.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/force_offset.tar.gz       
+https://data.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/force_rivers.tar.gz       
+https://data.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/force_seawifs.tar.gz       
 All of them can be recreated with the scripts available in _GOMb0.08/force/offset_, _GOMb0.08/force/rivers_ and GOMb0.08/force/seawifs. **N.B.** the seawifs scripts requires the download of a chlorophyll observation file, see _~/HYCOM-examples/datasets/get_datasets.csh_. For all scripts, edit the paths and run the scripts.   
 
 In this example, we provide _CFSR_ and _CFSv2_ forcing from the HYCOM server but subregioned to an extended Gulf of Mexico region. The interpolation to the GOMb0.08 domain is done on-the-fly when running _expt_01.1_ or _expt_01.2_ with MAKE_FORCE = 1 in _GOMb0.08/expt_01.1/EXPT.src_.     
@@ -108,7 +108,7 @@ In this examples, the nest files are created from the monthly global HYCOM reana
 ### A) Create the nest files
 
 If you do not want to re-create the nest files, download them directly at:    
-ftp://ftp.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/subregion.tar.gz      
+https://data.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/subregion.tar.gz      
 
 
 The GOMb0.08 configuration is a sub-region of GLBb0.08 at the same resolution, and this section illustrates how to nest a subregion in a larger HYCOM model region (Note that this example is also valid for nesting to any finer horizontal resolution). 
@@ -271,8 +271,8 @@ To produce the tidal bottom drag file (_tidal.rh.[ab]_), first interpolate _GLBp
 To produce the SAL tidal file (_tidal.salReIm.[ab]_), again, interpolate first with _GLBp0.08/subregion/tpxo9a_sal_hReIm_GOMb0.08.csh_ and then _GOMb0.08/relax/SAL/tpxo9a_sal_ReIm_07.csh_.
 
 These files are also available on the HYCOM server at:       
-ftp://ftp.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/relax_DRAG_tides.tar.gz       
-ftp://ftp.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/relax_SAL_tides.tar.gz    
+https://data.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/relax_DRAG_tides.tar.gz       
+https://data.hycom.org/pub/GitHub/HYCOM-examples/GOMb0.08/datasets/relax_SAL_tides.tar.gz    
 
 ### C) Turning on the tides in blkdat.input
 
